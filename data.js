@@ -300,8 +300,6 @@ window.SITE = {
           caption: { es: "Panel con los 11 buzones. Nombres y RUC ocultos a propósito.", en: "Panel with the 11 mailboxes. Names and tax IDs hidden on purpose." } },
         { type: "image", src: "media/monitor/telegram.jpg",
           caption: { es: "Avisos que llegan al teléfono.", en: "Alerts as they arrive on the phone." } },
-        { type: "video", src: "media/monitor/explainer.mp4", poster: "media/monitor/explainer-poster.jpg",
-          caption: { es: "Video explicativo de las reglas de diseño (voz generada con IA).", en: "Explainer on the design rules (in Spanish, AI-generated voice)." } }
       ]
     },
 
