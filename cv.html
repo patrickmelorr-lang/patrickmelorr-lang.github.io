@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CV — Patrick Jusephy Melo Ramos</title>
+<!-- Este archivo arma el CV con los datos de data.js. De aquí salen los PDF. -->
+<style>
+@font-face{font-family:CVFont;src:url(cv/fonts/Carlito-Regular.ttf)}
+@font-face{font-family:CVFont;font-weight:700;src:url(cv/fonts/Carlito-Bold.ttf)}
+@font-face{font-family:CVFont;font-style:italic;src:url(cv/fonts/Carlito-Italic.ttf)}
+@page{size:A4;margin:14mm 16mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#111}
+body{font:11pt/1.28 CVFont,Carlito,Calibri,Arial,sans-serif}
+#page{width:178mm;margin:0 auto}
+h1{font-size:19pt;color:#1f3a5f;text-align:center;margin:0 0 2px;text-transform:uppercase}
+.head{text-align:center;margin:0}
+.head a{color:inherit;text-decoration:none}
+h2{font-size:12pt;color:#1f3a5f;margin:11px 0 5px;border-bottom:1px solid #1f3a5f;padding-bottom:1px;break-after:avoid}
+p{margin:0 0 3px}
+.row{display:flex;justify-content:space-between;gap:12px}
+.row b{font-weight:700}
+.row i{white-space:nowrap}
+.note{font-style:italic;margin-bottom:3px}
+ul{margin:0;padding-left:15px}
+li{margin-bottom:3px}
+@media screen{body{padding:12mm 0}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var S=window.SITE, q=/[?&]lang=(es|en)\b/.exec(location.search), lang=q?q[1]:"es";
+  function t(v){ if(v===null||v===undefined)return ""; if(typeof v==="object")return v[lang]!==undefined?v[lang]:(v.es||v.en||""); return String(v); }
+  function e(v){ return t(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function short(u){ return u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""); }
+  function h2(x){ return "<h2>"+e(x)+"</h2>"; }
+  function link(u){ return '<a href="'+e(u)+'">'+e(short(u))+"</a>"; }
+  var p=S.profile, c=S.contacts, o="";
+  document.documentElement.lang=lang;
+  document.title="CV — "+p.name+" ("+lang.toUpperCase()+")";
+  o+="<h1>"+e(p.name)+"</h1>";
+  o+='<p class="head">'+e(p.cvTitle)+"</p>";
+  o+='<p class="head">'+e(c.location)+" | "+e(c.email)+" | "+link("https://patrickmelorr-lang.github.io")+"</p>";
+  o+='<p class="head">'+link(c.linkedin)+" | "+link(c.github)+"</p>";
+  o+=h2(S.ui.cvProfile)+"<p>"+e(p.cvSummary)+"</p>";
+  o+=h2(S.ui.cvExperience);
+  S.experience.forEach(function(x){
+    o+='<div class="row"><b>'+e(x.title)+" — "+e(x.org)+"</b><i>"+e(x.when)+"</i></div>";
+    if(x.orgNote)o+='<p class="note">'+e(x.orgNote)+".</p>";
+    o+="<ul>"+x.bullets.map(function(b){return "<li><b>"+e(b.lead)+"</b> "+e(b.text)+"</li>";}).join("")+(x.cvExtra?"<li>"+e(x.cvExtra)+"</li>":"")+"</ul>";
+  });
+  o+=h2(S.ui.cvProjects)+"<ul>"+S.projects.filter(function(x){return x.cv;}).map(function(x){return "<li><b>"+e(x.name)+":</b> "+e(x.cv)+"</li>";}).join("")+"</ul>";
+  o+=h2(S.ui.cvEducation);
+  S.education.forEach(function(x){ if(x.cv)o+='<div class="row"><b>'+e(x.cv)+"</b><i>"+e(x.when)+"</i></div>"; });
+  o+=h2(S.ui.cvSkills);
+  S.skills.forEach(function(g){ o+="<p><b>"+e(g.group)+":</b> "+g.items.map(e).join(", ")+".</p>"; });
+  var page=document.getElementById("page"); page.innerHTML=o;
+  /* En pantallas angostas (celular) la hoja se reduce para verse completa */
+  function fit(){ page.style.zoom=""; var w=document.documentElement.clientWidth-20, pw=page.offsetWidth; if(pw>w) page.style.zoom=w/pw; }
+  fit(); window.addEventListener("resize",fit);
+  window.addEventListener("beforeprint",function(){page.style.zoom="";});
+  window.addEventListener("afterprint",fit);
+})();
+</script>
+</body>
+</html>
